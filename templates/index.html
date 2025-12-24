@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anigravity | Insurance Cost Predictor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">Anigravity</div>
+            <p class="subtitle">Medical Insurance Cost Prediction</p>
+        </header>
+
+        <main>
+            <div class="card">
+                <div class="description">
+                    <h2>Estimate Your Costs</h2>
+                    <p>Enter your details below to get an instant AI-powered prediction of your medical insurance charges.</p>
+                </div>
+
+                <form id="predictionForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" name="age" required min="18" max="100" placeholder="e.g. 30">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="sex">Sex</label>
+                            <select id="sex" name="sex" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bmi">BMI</label>
+                            <input type="number" id="bmi" name="bmi" required step="0.1" min="10" max="60" placeholder="e.g. 24.5">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="children">Number of Children</label>
+                            <input type="number" id="children" name="children" required min="0" max="10" placeholder="e.g. 0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="smoker">Smoker</label>
+                            <select id="smoker" name="smoker" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="yes">Yes</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="region">Region</label>
+                            <select id="region" name="region" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="southwest">Southwest</option>
+                                <option value="southeast">Southeast</option>
+                                <option value="northwest">Northwest</option>
+                                <option value="northeast">Northeast</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="predictBtn">
+                        <span class="btn-text">Predict Cost</span>
+                        <div class="spinner hidden"></div>
+                    </button>
+                    <div id="error-message" class="hidden"></div>
+                </form>
+            </div>
+
+            <div id="result-card" class="card result-card hidden">
+                <h3>Estimated Annual Cost</h3>
+                <div class="cost-display">
+                    <span class="currency">$</span>
+                    <span id="cost-value">0.00</span>
+                </div>
+                <p class="disclaimer">*This is an estimate based on the provided details and may vary from actual quotes.</p>
+                <button id="resetBtn" class="secondary-btn">Calculate Again</button>
+            </div>
+        </main>
+        
+        <footer>
+            &copy; 2025 Anigravity Health AI
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
